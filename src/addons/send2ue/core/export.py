@@ -113,7 +113,6 @@ def export_alembic_file(file_path, export_settings):
         filepath=file_path,
         end=1,
         selected=True,
-        visible_objects_only=True,
         export_hair=True,
         export_particles=False,
         evaluation_mode='RENDER',
