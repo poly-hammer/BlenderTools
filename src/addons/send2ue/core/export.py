@@ -109,14 +109,18 @@ def export_alembic_file(file_path, export_settings):
     :param str file_path: A file path where the file will be exported.
     :param dict export_settings: A dictionary of blender export settings for the specific file type.
     """
+    visibility_settings = {}
+    if bpy.app.version < (5, 0, 0):
+        visibility_settings['visible_objects_only'] = True
+
     bpy.ops.wm.alembic_export(
         filepath=file_path,
         end=1,
         selected=True,
-        visible_objects_only=True,
         export_hair=True,
         export_particles=False,
         evaluation_mode='RENDER',
+        **visibility_settings,
         **export_settings
     )
 
